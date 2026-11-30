@@ -18,8 +18,11 @@ GOBUILD=$(GOCMD) build
 GOCLEAN=$(GOCMD) clean
 
 # Version information (VERSION comes from config.CLIVersion)
+## Version injected into the binary (read from config.CLIVersion)
 VERSION ?= $(shell $(GOCMD) run . -v 2>/dev/null)
+## Commit injected into the binary
 COMMIT ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
+## Build date injected into the binary
 DATE ?= $(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 
 # Build flags: commit and build date are shown by "updateGit -V"
@@ -63,11 +66,20 @@ RESET  := \033[0m
 # name (e.g. "my-target: ## Description"). To create a new section in the help
 # output, add a line starting with "##@ " (e.g. "##@ Tests").
 
+# Overridable variables are listed by "make help" when they have a
+# "## Description" line just above the "VAR ?= value" line (a comment on the
+# same line would add spaces to the value). Plain explanations use a single "#".
 .PHONY: help
 help: ## Show this help with the available targets
 	@awk 'BEGIN {FS = ":.*##"; printf "\nUsage:\n  make \033[36m<target>\033[0m\n"} \
 		/^[a-zA-Z0-9_.-]+:.*?##/ { printf "  \033[36m%-25s\033[0m %s\n", $$1, $$2 } \
 		/^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) }' $(MAKEFILE_LIST)
+	@awk '/^## / { desc = substr($$0, 4); next } \
+		/^[A-Z_][A-Z0-9_]* *[?]=/ && desc != "" { n = split($$0, kv, / *[?]= */); def = (n > 1 && kv[2] != "") ? kv[2] : "empty"; \
+			if (def ~ /[$$][(](shell|if) /) def = "computed, see the Makefile"; \
+			if (!found++) printf "\n\033[1mVariables (override with make TARGET VAR=value)\033[0m\n"; \
+			printf "  \033[36m%-15s\033[0m %s (default: %s)\n", kv[1], desc, def } \
+		{ desc = "" }' $(MAKEFILE_LIST)
 	@echo ""
 
 ##@ Dependencies
@@ -158,9 +170,9 @@ prepare: check-deps ## Check the software dependencies and download the Go modul
 
 COVERAGE_FILE := coverage.out
 COVERAGE_HTML := coverage.html
-# Minimum total test coverage (percent) required by coverage-check
+## Minimum total test coverage (percent) required by coverage-check
 COVERAGE_MIN ?= 90
-# The race detector requires cgo and a C compiler. Disable it with: make test RACE_FLAG=
+## Race detector flag of the tests (-race when a C compiler exists; RACE_FLAG= disables it)
 RACE_FLAG ?= $(if $(shell command -v cc 2>/dev/null),-race,)
 
 .PHONY: test
@@ -214,7 +226,7 @@ lint-workflows: ## Lint the GitHub Actions workflows with actionlint (and shellc
 	fi; \
 	actionlint && printf "$(GREEN)[OK]$(RESET) Workflows are valid.\n"
 
-# Docker image used to validate the Mermaid diagrams (pinned version)
+## Docker image used to validate the Mermaid diagrams (pinned version)
 MERMAID_IMAGE ?= minlag/mermaid-cli:12.0.0
 
 .PHONY: lint-diagrams
