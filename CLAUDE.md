@@ -37,7 +37,7 @@ This file guides Claude Code (and other AI agents) when working in this reposito
 
 ## Development workflow
 
-- Tool versions are managed with **mise** (not asdf), pinned in `mise.toml`. Go 1.27.3 (`go.mod` requires Go 1.27+).
+- Tool versions are managed with **mise** (not asdf), pinned in `mise.toml`. Go 1.27.4 (`go.mod` requires Go 1.27+).
 - `make install-deps` (mise install + go mod download) and `make install-hooks` (pre-commit and pre-push hooks).
 - **Run `make check` before considering any change done**, and `make check-all` before opening a PR.
 - `make help` (or just `make`) lists the targets. Every new Makefile target must have a `## Description` comment after its name (use `##@ Section` lines to group targets). Overridable variables are listed too when they have a `## Description` line just above the `VAR ?= value` line (on the same line the comment adds spaces to the value).

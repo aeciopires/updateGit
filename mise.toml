@@ -2,7 +2,7 @@
 # Install with: make install-deps (or: mise install)
 [tools]
 # Build and runtime
-go = "1.27.3"
+go = "1.27.4"
 trivy = "0.76.2"
 
 # Development checks (make check / make check-all)
