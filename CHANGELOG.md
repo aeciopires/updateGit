@@ -3,6 +3,7 @@
 <!-- TOC -->
 
 - [Changelog](#changelog)
+- [Unreleased](#unreleased)
 - [0.2.0](#020)
   - [Added](#added)
   - [Changed](#changed)
@@ -11,6 +12,13 @@
 - [0.1.0](#010)
 
 <!-- TOC -->
+
+# Unreleased
+
+- Go 1.27.4 -> 1.27.5 (``mise.toml``) and Go modules (``golang.org/x/crypto`` 0.61.0, ``golang.org/x/sys`` 0.51.0, ``golang.org/x/term`` 0.49.0, ``golang.org/x/text`` 0.45.0, ``spf13/afero`` 1.16.1).
+- Tools in ``mise.toml``: trivy 0.77.0, golangci-lint 2.16.0, shellcheck 0.12.0, Python 3.14.11 and govulncheck 1.10.0.
+- ``jdx/mise-action`` v5.2.7 -> v5.6.0 in the workflows (pinned by commit SHA).
+- ``release.yml``: the tag validation reads the tag from a here-string instead of ``echo | grep -q`` (ShellCheck 0.12.0 rule SC2337, reported by actionlint).
 
 # 0.2.0
 

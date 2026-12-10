@@ -2,14 +2,14 @@
 # Install with: make install-deps (or: mise install)
 [tools]
 # Build and runtime
-go = "1.27.4"
-trivy = "0.76.2"
+go = "1.27.5"
+trivy = "0.77.0"
 
 # Development checks (make check / make check-all)
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 actionlint = "1.7.12"
-shellcheck = "0.11.0"
+shellcheck = "0.12.0"
 # pre-commit runs with this Python version (the system Python may be too old)
-python = "3.14.10"
+python = "3.14.11"
 pre-commit = "4.7.0"
-"go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.10.0"
