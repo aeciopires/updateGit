@@ -3,7 +3,7 @@
 <!-- TOC -->
 
 - [Changelog](#changelog)
-- [Unreleased](#unreleased)
+- [0.2.1](#021)
 - [0.2.0](#020)
   - [Added](#added)
   - [Changed](#changed)
@@ -13,7 +13,7 @@
 
 <!-- TOC -->
 
-# Unreleased
+# 0.2.1
 
 - Go 1.27.4 -> 1.27.5 (``mise.toml``) and Go modules (``golang.org/x/crypto`` 0.61.0, ``golang.org/x/sys`` 0.51.0, ``golang.org/x/term`` 0.49.0, ``golang.org/x/text`` 0.45.0, ``spf13/afero`` 1.16.1).
 - Tools in ``mise.toml``: trivy 0.77.0, golangci-lint 2.16.0, shellcheck 0.12.0, Python 3.14.11 and govulncheck 1.10.0.

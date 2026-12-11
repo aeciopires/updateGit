@@ -69,7 +69,7 @@ var (
 	// PATCH version when you make backward compatible bug fixes
 	// Reference: https://semver.org/
 	// The release tag must be equal to this value (without "v" prefix).
-	CLIVersion        = "0.2.0"
+	CLIVersion        = "0.2.1"
 	CLIName           = "updateGit"
 	CLICheckSumBinDir = "bin/"
 
